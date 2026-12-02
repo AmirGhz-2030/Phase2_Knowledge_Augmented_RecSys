@@ -1,0 +1,6 @@
+Condition,Test_AUC,Test_LogLoss,Delta_AUC_vs_Base
+Base NCF (No Knowledge),0.81,0.535,0.0
+KAR-NCF (Full Semantic Knowledge),0.8141,0.5285,0.0041
+Ablation: Zeroed Knowledge,0.7893,0.5673,-0.0208
+Ablation: Matched-Variance Gaussian Noise,0.78,0.5828,-0.0301
+Ablation: Shuffled Knowledge (Entity Permuted),0.7654,0.5885,-0.0447

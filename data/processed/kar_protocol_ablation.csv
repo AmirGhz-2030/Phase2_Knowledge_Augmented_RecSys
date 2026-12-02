@@ -1,0 +1,17 @@
+Backbone,Knowledge_Source,Knowledge_Mode,Test_AUC,Test_LogLoss,Delta_AUC_vs_None
+DeepFM,Local Gemma 4 E2B (Proposed),None,0.7814,0.5527,0.0
+DeepFM,Local Gemma 4 E2B (Proposed),Fact-Only (Item),0.7813,0.5544,-0.0002
+DeepFM,Local Gemma 4 E2B (Proposed),Reas-Only (User),0.7864,0.548,0.005
+DeepFM,Local Gemma 4 E2B (Proposed),Both (Fact + Reas),0.7871,0.5475,0.0057
+DCNv2,Local Gemma 4 E2B (Proposed),None,0.7814,0.5534,0.0
+DCNv2,Local Gemma 4 E2B (Proposed),Fact-Only (Item),0.7812,0.553,-0.0002
+DCNv2,Local Gemma 4 E2B (Proposed),Reas-Only (User),0.7865,0.548,0.005
+DCNv2,Local Gemma 4 E2B (Proposed),Both (Fact + Reas),0.7873,0.5474,0.0059
+AutoInt,Local Gemma 4 E2B (Proposed),None,0.7817,0.5528,0.0
+AutoInt,Local Gemma 4 E2B (Proposed),Fact-Only (Item),0.7819,0.5524,0.0002
+AutoInt,Local Gemma 4 E2B (Proposed),Reas-Only (User),0.7877,0.5467,0.006
+AutoInt,Local Gemma 4 E2B (Proposed),Both (Fact + Reas),0.7868,0.5476,0.0051
+DIN,Local Gemma 4 E2B (Proposed),None,0.7845,0.5497,0.0
+DIN,Local Gemma 4 E2B (Proposed),Fact-Only (Item),0.7846,0.5502,0.0001
+DIN,Local Gemma 4 E2B (Proposed),Reas-Only (User),0.7898,0.5449,0.0053
+DIN,Local Gemma 4 E2B (Proposed),Both (Fact + Reas),0.7907,0.5437,0.0062

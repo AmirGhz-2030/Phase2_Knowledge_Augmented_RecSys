@@ -1,0 +1,55 @@
+dataset:
+  name: "movielens-1m"
+  raw_path: "data/raw/ml-1m"
+  processed_path: "data/processed"
+  knowledge_path: "data/knowledge"
+  train_ratio: 0.9
+  val_ratio: 0.1  # Chronological per-user validation split from train set (0.0 = legacy 90/10)
+  test_ratio: 0.1
+  positive_threshold: 4.0
+
+llm:
+  provider: "lm_studio"
+  api_base: "http://localhost:1234/v1"
+  model_name: "google/gemma-4-e2b"
+  gguf_repo: "lmstudio-community/gemma-4-E2B-it-GGUF"
+  gguf_file: "gemma-4-E2B-it-Q8_0.gguf"
+  quantization: "Q8_0"
+  timeout: 90
+  batch_size: 4
+  lm_studio_server:
+    port: 1234
+    gpu_offload_ratio: 1.0                 # 100% GPU offload (fits in 8 GB VRAM)
+    context_length: 8192                   # Min recommended >= 4096 (native up to 131072)
+    max_concurrent_predictions: 8          # Match --workers 8 for parallel Track B extraction
+    separate_reasoning_content_in_api: true
+  track_a_extraction:
+    workers: 4
+    temperature: 0.2
+    max_tokens: 600
+  track_b_extraction:
+    workers: 8
+    temperature: 0.1
+    max_tokens: 180
+    reasoning_effort: "none"               # Disables thinking tokens for clean single-paragraph prose
+
+encoder:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dim: 384
+  device: "cuda"
+
+adaptor:
+  num_shared_experts: 3
+  num_dedicated_experts: 3
+  expert_hidden_dims: [128, 32]
+  output_dim: 32
+  dropout: 0.2
+
+backbone:
+  embedding_dim: 32
+  mlp_hidden_dims: [128, 64, 32]
+  dropout: 0.2
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  batch_size: 512
+  epochs: 10
